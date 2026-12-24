@@ -32,13 +32,11 @@ figcaption{padding:8px 4px 2px}
 @keyframes d{25%{content:"."}50%{content:".."}75%{content:"..."}}
 #press{animation:b 1.2s steps(1) infinite;font-size:1.3rem}
 @keyframes b{50%{opacity:.25}}
-#earth{background:#000;color:#fff}
-#earth img{position:fixed;inset:0;margin:auto;width:min(86vw,82vh);height:min(86vw,82vh);object-fit:contain;animation:rise 7s 3.5s cubic-bezier(.16,.8,.24,1) both}
-#enjoy{font:400 clamp(1.6rem,5vw,3rem)/1.4 "Cormorant Garamond",Garamond,"Palatino Linotype",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#e8d9ac;animation:regal 4.5s ease-in-out both}
-#enjoy::before,#enjoy::after{content:"";display:block;width:140px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,#c9a85c,transparent)}
-@keyframes regal{0%{opacity:0;letter-spacing:.08em}30%,70%{opacity:1}100%{opacity:0;letter-spacing:.32em}}
-@keyframes rise{from{opacity:0;transform:translateY(12vh) scale(.8)}to{opacity:1;transform:none}}
-#earth button,#earth .credit{animation:f 2s 8s both}
+#earth{background:#000;color:#fff;overflow:hidden}
+#earth img{position:fixed;inset:0;margin:auto;width:min(100vw,100vh);height:min(100vw,100vh);object-fit:contain;animation:f 1.5s 1.5s both}
+#enjoy{font-size:1.5rem;font-weight:200;letter-spacing:.08em;animation:regal 2s ease-in-out both}
+@keyframes regal{0%,100%{opacity:0}30%,70%{opacity:1}}
+#earth .credit{animation:f 1s 2.5s both}
 #earth button{position:fixed;top:16px;left:16px;color:#fff}
 #earth a{color:#8ab4f8}
 @keyframes f{from{opacity:0}}
@@ -55,7 +53,7 @@ details{padding:14px 0 18px}
 summary{cursor:pointer}
 dialog p{font-size:13px;margin-top:10px}
 #closeSet{display:block;width:100%}
-@media(prefers-reduced-motion:reduce){#press{animation:none}figure{transition:none}#earth img{animation:f 2s 3.5s both}}
+@media(prefers-reduced-motion:reduce){#press{animation:none}figure{transition:none}#earth img{animation:f 1.5s 1.5s both}}
 </style>
 </head>
 <body>
@@ -68,7 +66,7 @@ dialog p{font-size:13px;margin-top:10px}
 </main>
 
 <main id="load" hidden>
-  <button class="top back">Back</button>
+  <button class="top back icon" aria-label="Back to start"><svg width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   <figure id="card" hidden><a id="fileLink" target="_blank" rel="noopener"><img id="pic" alt=""></a><figcaption id="cap"></figcaption></figure>
   <p class="status"><span id="msg">Please wait, loading</span><span id="dots"></span></p>
   <p class="credit" id="credit"></p>
@@ -76,13 +74,13 @@ dialog p{font-size:13px;margin-top:10px}
 
 <main id="done" hidden>
   <h1>Loading complete</h1>
-  <button id="press">Press “Y” to begin Earth™</button>
+  <button id="press">Press “E” to begin</button>
 </main>
 
 <main id="earth" hidden>
-  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=1600" alt="Earth seen from Apollo 17">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg" alt="Earth seen from Apollo 17">
   <p id="enjoy">Enjoy your game.</p>
-  <button class="back">Back to start</button>
+  <button class="back icon" aria-label="Back to start"><svg width="28" height="28" viewBox="0 0 24 24" stroke-width="1.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   <p class="credit"><a href="https://en.wikipedia.org/wiki/The_Blue_Marble" target="_blank" rel="noopener">The Blue Marble</a>, NASA / Apollo 17 crew, public domain</p>
 </main>
 
@@ -104,7 +102,11 @@ dialog p{font-size:13px;margin-top:10px}
 const SONGS = ["A cup of tea","Cue","Bartender","Cat caffe","Rainy Forest","Countryside","Oceanside","Florist","Morning rain"];
 const SONG_CREDIT = "Music: lofi Compilation by TAD (CC0), OpenGameArt";
 
-const PAGES = ["Ocean","Color of water","Cloud","Sky","Mountain","Forest","Lake","River","Waterfall","Rainbow","Aurora","Desert","Glacier","Coral reef","Beach","Sunset","Meadow","Island","Coast","Cliff","Valley","Canyon","Cave","Volcano","Hill","Prairie","Savanna","Tundra","Rainforest","Wetland","Fjord","Lagoon","Reef","Geyser","Hot spring","Snow","Fog","Sunrise","Twilight","Moon","Milky Way","Flower","Tree","Garden","National park"];
+const PAGES = ["Chair","Table (furniture)","Spoon","Fork","Door","Window","Brick","Bucket","Ladder","Pencil","Stapler","Paper clip","Umbrella","Sock","Bread","Toast","Teapot","Mug","Bicycle","Bench","Mailbox","Traffic cone","Ocean","Color of water","Cloud","Sky","Mountain","Forest","Lake","River","Waterfall","Rainbow","Aurora","Desert","Glacier","Coral reef","Beach","Sunset","Meadow","Island","Coast","Cliff","Valley","Canyon","Cave","Volcano","Hill","Prairie","Savanna","Tundra","Rainforest","Wetland","Fjord","Lagoon","Reef","Geyser","Hot spring","Snow","Fog","Sunrise","Twilight","Moon","Milky Way","Flower","Tree","Garden","National park"];
+const SILLY = ["Cats and the Internet","Lolcat","Cat","Cat behavior","Bodega cat","Tama (cat)","Larry (cat)","Maru (cat)","Dog","Fainting goat","Goat","Capybara","Llama","Alpaca","Pallas's cat","Shoebill","Quokka","Rubber duck","Rubber Duck (sculpture)","Novelty architecture","Big Banana","Big Duck","Garden gnome","Travelling gnome","Scarecrow","Googly eyes","Snowman","Penny-farthing","Art car","Wife-carrying","Extreme ironing","Crop circle"];
+const WEIRD = ["Fly Geyser","Socotra","Dracaena cinnabari","Welwitschia","Lenticular cloud","Mammatus cloud","Morning Glory cloud","Penitente (snow formation)","Sailing stones","Giant's Causeway","Salar de Uyuni","Spotted Lake","Lake Hillier","Darvaza gas crater","Frost flower","Brinicle","Light pillar","Sun dog","Circumhorizontal arc","Bioluminescence","Rafflesia","Eucalyptus deglupta","Adansonia","Wave Rock","Moeraki Boulders","Great Blue Hole","Fairy circle"];
+// The split: 50% silly, 20% weird, 30% mundane
+const MIX = [{share:.5, list:SILLY, queue:[]}, {share:.2, list:WEIRD, queue:[]}, {share:.3, list:PAGES, queue:[]}];
 const BLOCK = /\b(war|battle|army|militar\w*|weapon|bomb|attack|dead|death|die[ds]?|dying|kill\w*|blood\w*|corpse|carcass|skull|prey\w*|predat\w*|hunt\w*|injur\w*|victim|disaster|tsunami|flood\w*|wildfire|pollut\w*|nude|naked|nudis\w*|topless|bikini|sex\w*|bath\w*|swimsuit|sunbath\w*)\b/i;
 const SHOW_MS = 5000;
 const $ = id => document.getElementById(id);
@@ -112,7 +114,7 @@ const song = new Audio();
 song.loop = true;
 const missing = new Set();
 let current = "";
-let run = 0, slideT, endT, queue = [];
+let run = 0, slideT, endT, first = true;
 const cache = {};
 
 const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
@@ -137,7 +139,9 @@ function sound(){
 
 async function fetchPage(title){
   const r = await fetch("https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&prop=text&redirects=1&origin=*&page=" + encodeURIComponent(title));
-  const doc = new DOMParser().parseFromString((await r.json()).parse.text, "text/html");
+  const data = await r.json();
+  if (!data.parse) return []; // no such article: skip it
+  const doc = new DOMParser().parseFromString(data.parse.text, "text/html");
   return [...doc.querySelectorAll("figure")].flatMap(f => {
     const img = f.querySelector("img"), cap = f.querySelector("figcaption");
     const file = img?.closest("a")?.getAttribute("href");
@@ -171,8 +175,11 @@ async function next(id){
     // A different article for every slide, then a random picture from it
     let s;
     while (!s){
-      if (!queue.length) queue = shuffle([...PAGES]);
-      const title = queue.pop();
+      // The first slide is always silly, then 50/20/30
+      let roll = first ? 0 : Math.random();
+      const group = MIX.find(g => (roll -= g.share) < 0) || MIX[0];
+      if (!group.queue.length) group.queue = shuffle([...group.list]);
+      const title = group.queue.pop();
       if (!cache[title]?.length) cache[title] = shuffle(await fetchPage(title));
       if (id !== run) return;
       s = cache[title].pop();
@@ -193,6 +200,7 @@ async function next(id){
     $("cap").replaceChildren(...captionNodes(s.cap));
     $("credit").replaceChildren("Image from Wikipedia: ", link(s.title, page), " (", link("author and licence", file), ")");
     $("card").hidden = false;
+    first = false;
     $("card").style.opacity = 1;
     $("msg").textContent = "Please wait, loading";
     slideT = setTimeout(next, SHOW_MS, id);
@@ -206,14 +214,27 @@ async function next(id){
 function stop(){ run++; clearTimeout(slideT); clearTimeout(endT); }
 
 $("playBtn").onclick = () => {
-  stop(); screen("load"); choose(); sound();
+  stop(); first = true; screen("load"); choose(); sound();
   next(run);
   const t = parseFloat($("secs").value);
   if (t > 0) endT = setTimeout(() => { stop(); screen("done"); }, Math.min(t, 86400) * 1000);
 };
-const begin = () => screen("earth");
+// Land spots on the photo, as [across, down] from 0 to 1. Change these to adjust the zoom.
+const SPOTS = [[.45,.32], [.47,.55], [.64,.57], [.64,.18], [.32,.18], [.5,.86]];
+const ZOOM = 2.5;
+let zoom;
+function begin(){
+  screen("earth");
+  zoom?.cancel();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const [x, y] = SPOTS[Math.floor(Math.random() * SPOTS.length)];
+  zoom = $("earth").querySelector("img").animate(
+    [{transform:"translate(0,0) scale(1)"},
+     {transform:`translate(${(.5 - x) * ZOOM * 100}%,${(.5 - y) * ZOOM * 100}%) scale(${ZOOM})`}],
+    {duration:5000, delay:4000, easing:"ease-in-out", fill:"forwards"});
+}
 $("press").onclick = begin;
-addEventListener("keydown", e => { if (e.key.toLowerCase() === "y" && !$("done").hidden && !$("settings").open) begin(); });
+addEventListener("keydown", e => { if (e.key.toLowerCase() === "e" && !$("done").hidden && !$("settings").open) begin(); });
 document.querySelectorAll(".back").forEach(b => b.onclick = () => { stop(); screen("home"); sound(); });
 
 $("openSet").onclick = () => $("settings").showModal();
