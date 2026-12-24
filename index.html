@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Earth™ is loading</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23235a9f' stroke='none'/%3E%3Cellipse cx='24' cy='24' rx='10' ry='21'/%3E%3Cpath d='M3 24h42M7 13h34M7 35h34'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;--bg:#f4f5f6;--fg:#16181a;--box:#fff;--line:#a2a9b1;--link:#36c}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101418;--fg:#eaecf0;--box:#1b2026;--line:#54595d;--link:#8ab4f8}}
@@ -32,8 +33,12 @@ figcaption{padding:8px 4px 2px}
 #press{animation:b 1.2s steps(1) infinite;font-size:1.3rem}
 @keyframes b{50%{opacity:.25}}
 #earth{background:#000;color:#fff}
-#earth img{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;animation:f 2s 1.5s both}
-#enjoy{font-size:2rem;font-weight:300;animation:f 1s reverse 1.5s both}
+#earth img{position:fixed;inset:0;margin:auto;width:min(86vw,82vh);height:min(86vw,82vh);object-fit:contain;animation:rise 7s 3.5s cubic-bezier(.16,.8,.24,1) both}
+#enjoy{font:400 clamp(1.6rem,5vw,3rem)/1.4 "Cormorant Garamond",Garamond,"Palatino Linotype",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#e8d9ac;animation:regal 4.5s ease-in-out both}
+#enjoy::before,#enjoy::after{content:"";display:block;width:140px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,#c9a85c,transparent)}
+@keyframes regal{0%{opacity:0;letter-spacing:.08em}30%,70%{opacity:1}100%{opacity:0;letter-spacing:.32em}}
+@keyframes rise{from{opacity:0;transform:translateY(12vh) scale(.8)}to{opacity:1;transform:none}}
+#earth button,#earth .credit{animation:f 2s 8s both}
 #earth button{position:fixed;top:16px;left:16px;color:#fff}
 #earth a{color:#8ab4f8}
 @keyframes f{from{opacity:0}}
@@ -50,7 +55,7 @@ details{padding:14px 0 18px}
 summary{cursor:pointer}
 dialog p{font-size:13px;margin-top:10px}
 #closeSet{display:block;width:100%}
-@media(prefers-reduced-motion:reduce){#press{animation:none}figure{transition:none}}
+@media(prefers-reduced-motion:reduce){#press{animation:none}figure{transition:none}#earth img{animation:f 2s 3.5s both}}
 </style>
 </head>
 <body>
@@ -99,7 +104,7 @@ dialog p{font-size:13px;margin-top:10px}
 const SONGS = ["A cup of tea","Cue","Bartender","Cat caffe","Rainy Forest","Countryside","Oceanside","Florist","Morning rain"];
 const SONG_CREDIT = "Music: lofi Compilation by TAD (CC0), OpenGameArt";
 
-const PAGES = ["Ocean","Color of water","Cloud","Sky","Mountain","Forest","Lake","River","Waterfall","Rainbow","Aurora","Desert","Glacier","Coral reef","Beach","Sunset","Meadow","Island"];
+const PAGES = ["Ocean","Color of water","Cloud","Sky","Mountain","Forest","Lake","River","Waterfall","Rainbow","Aurora","Desert","Glacier","Coral reef","Beach","Sunset","Meadow","Island","Coast","Cliff","Valley","Canyon","Cave","Volcano","Hill","Prairie","Savanna","Tundra","Rainforest","Wetland","Fjord","Lagoon","Reef","Geyser","Hot spring","Snow","Fog","Sunrise","Twilight","Moon","Milky Way","Flower","Tree","Garden","National park"];
 const BLOCK = /\b(war|battle|army|militar\w*|weapon|bomb|attack|dead|death|die[ds]?|dying|kill\w*|blood\w*|corpse|carcass|skull|prey\w*|predat\w*|hunt\w*|injur\w*|victim|disaster|tsunami|flood\w*|wildfire|pollut\w*|nude|naked|nudis\w*|topless|bikini|sex\w*|bath\w*|swimsuit|sunbath\w*)\b/i;
 const SHOW_MS = 5000;
 const $ = id => document.getElementById(id);
@@ -107,7 +112,8 @@ const song = new Audio();
 song.loop = true;
 const missing = new Set();
 let current = "";
-let run = 0, slideT, endT, queue = [], pool = [];
+let run = 0, slideT, endT, queue = [];
+const cache = {};
 
 const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 const screen = id => document.querySelectorAll("main").forEach(m => m.hidden = m.id !== id);
@@ -162,12 +168,15 @@ function captionNodes(node){
 
 async function next(id){
   try {
-    while (!pool.length){
+    // A different article for every slide, then a random picture from it
+    let s;
+    while (!s){
       if (!queue.length) queue = shuffle([...PAGES]);
-      pool = shuffle(await fetchPage(queue.pop()));
+      const title = queue.pop();
+      if (!cache[title]?.length) cache[title] = shuffle(await fetchPage(title));
       if (id !== run) return;
+      s = cache[title].pop();
     }
-    const s = pool.pop();
     const url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(s.file) + "?width=960";
     const probe = new Image();
     probe.src = url;
@@ -213,13 +222,13 @@ $("songCredit").textContent = SONG_CREDIT;
 SONGS.forEach(n => $("pick").add(new Option(n, n)));
 try {
   $("audioOn").checked = localStorage.getItem("audio") !== "off";
-  $("secs").value = localStorage.getItem("loadSecs") ?? "60";
+  $("secs").value = localStorage.getItem("loadSeconds") ?? "60";
   $("pick").value = localStorage.getItem("song") || "";
 } catch (e) {}
 $("settings").onchange = () => {
   try {
     localStorage.setItem("audio", $("audioOn").checked ? "on" : "off");
-    localStorage.setItem("loadSecs", $("secs").value);
+    localStorage.setItem("loadSeconds", $("secs").value);
     localStorage.setItem("song", $("pick").value);
   } catch (e) {}
 };
