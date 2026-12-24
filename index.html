@@ -85,7 +85,7 @@ dialog p{font-size:13px;margin-top:10px}
   <h2>Settings</h2>
   <label>Audio <input type="checkbox" id="audioOn" checked></label>
   <label>Song <select id="pick"><option value="">Random</option></select></label>
-  <label>Loading time (seconds) <input type="number" id="secs" min="1" placeholder="endless" value="180"></label>
+  <label>Loading time (seconds) <input type="number" id="secs" min="1" placeholder="endless" value="60"></label>
   <details><summary>Credits</summary>
   <p>Pictures and captions come from <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>. Caption text is under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Each picture links to its author and licence.</p>
   <p id="songCredit"></p>
@@ -101,7 +101,7 @@ const SONG_CREDIT = "Music: lofi Compilation by TAD (CC0), OpenGameArt";
 
 const PAGES = ["Ocean","Color of water","Cloud","Sky","Mountain","Forest","Lake","River","Waterfall","Rainbow","Aurora","Desert","Glacier","Coral reef","Beach","Sunset","Meadow","Island"];
 const BLOCK = /\b(war|battle|army|militar\w*|weapon|bomb|attack|dead|death|die[ds]?|dying|kill\w*|blood\w*|corpse|carcass|skull|prey\w*|predat\w*|hunt\w*|injur\w*|victim|disaster|tsunami|flood\w*|wildfire|pollut\w*|nude|naked|nudis\w*|topless|bikini|sex\w*|bath\w*|swimsuit|sunbath\w*)\b/i;
-const SHOW_MS = 7000;
+const SHOW_MS = 5000;
 const $ = id => document.getElementById(id);
 const song = new Audio();
 song.loop = true;
@@ -213,7 +213,7 @@ $("songCredit").textContent = SONG_CREDIT;
 SONGS.forEach(n => $("pick").add(new Option(n, n)));
 try {
   $("audioOn").checked = localStorage.getItem("audio") !== "off";
-  $("secs").value = localStorage.getItem("loadSecs") ?? "180";
+  $("secs").value = localStorage.getItem("loadSecs") ?? "60";
   $("pick").value = localStorage.getItem("song") || "";
 } catch (e) {}
 $("settings").onchange = () => {
