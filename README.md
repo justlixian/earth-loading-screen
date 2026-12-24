@@ -2,13 +2,13 @@
 
 A calm, never-rushed loading screen for Earth™, with pictures and captions from Wikipedia and one lo-fi song on loop.
 
-Press play, wait a while, then press "Y" to begin.
+Press play, wait a while, then press "E" to begin.
 
 ## Settings
 
 - **Audio:** on or off
 - **Song:** pick one, or leave it on Random
-- **Loading time:** in seconds (60 by default, blank to load forever). When it ends, press "Y" or tap the button.
+- **Loading time:** in seconds (60 by default, blank to load forever). When it ends, press "E" or tap the button.
 
 ## Credits
 
