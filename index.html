@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earth™ is loading</title>
+<style>
+:root{color-scheme:light;--bg:#f4f5f6;--fg:#16181a;--box:#fff;--line:#a2a9b1;--link:#36c}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101418;--fg:#eaecf0;--box:#1b2026;--line:#54595d;--link:#8ab4f8}}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:64px 20px;text-align:center}
+a{color:var(--link)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:99px;padding:10px 28px;cursor:pointer;transition:background .2s}
+button:hover{background:rgba(128,128,128,.14)}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.icon{border:0;padding:10px;line-height:0}
+.logo{width:88px;height:88px;stroke-width:1}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+h1{font-weight:200;font-size:clamp(2.2rem,7vw,3.5rem);letter-spacing:.04em}
+#playBtn{min-width:160px}
+.top{position:fixed;top:16px;right:16px;z-index:2}
+figure{width:min(440px,100%);background:var(--box);border:1px solid var(--line);padding:6px;text-align:left;font-family:Arial,Helvetica,sans-serif;transition:opacity .5s}
+figure img{display:block;width:100%;height:min(320px,48vh);object-fit:contain}
+figcaption{padding:8px 4px 2px}
+.status{position:fixed;left:24px;bottom:56px;font-size:clamp(1.4rem,5vw,2.4rem);font-weight:300}
+.credit{position:fixed;left:0;right:0;bottom:10px;font-size:13px;padding:0 12px;opacity:.7}
+.credit a{color:inherit}
+#dots::after{content:"";animation:d 1.6s steps(1) infinite}
+@keyframes d{25%{content:"."}50%{content:".."}75%{content:"..."}}
+#press{animation:b 1.2s steps(1) infinite;font-size:1.3rem}
+@keyframes b{50%{opacity:.25}}
+#earth{background:#000;color:#fff}
+#earth img{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;animation:f 2s 1.5s both}
+#enjoy{font-size:2rem;font-weight:300;animation:f 1s reverse 1.5s both}
+#earth button{position:fixed;top:16px;left:16px;color:#fff}
+#earth a{color:#8ab4f8}
+@keyframes f{from{opacity:0}}
+dialog{margin:auto;width:min(380px,92vw);padding:28px;background:var(--box);color:var(--fg);border:0;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);font-weight:300}
+dialog::backdrop{background:rgba(0,0,0,.4);backdrop-filter:blur(4px)}
+dialog h2{font-weight:300;margin-bottom:8px}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(128,128,128,.25)}
+select,input[type=number]{width:150px;font:inherit;color:inherit;background:var(--box);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+#audioOn{appearance:none;width:68px;height:38px;flex:none;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .2s}
+#audioOn::after{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff;transition:transform .2s}
+#audioOn:checked{background:var(--link)}
+#audioOn:checked::after{transform:translateX(30px)}
+details{padding:14px 0 18px}
+summary{cursor:pointer}
+dialog p{font-size:13px;margin-top:10px}
+#closeSet{display:block;width:100%}
+@media(prefers-reduced-motion:reduce){#press{animation:none}figure{transition:none}}
+</style>
+</head>
+<body>
+<main id="home">
+  <button class="top icon" id="openSet" aria-label="Settings"><svg width="26" height="26" viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button>
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><ellipse cx="24" cy="24" rx="10" ry="22"/><path d="M2 24h44M6 13h36M6 35h36"/></svg>
+  <h1>Earth™</h1>
+  <button id="playBtn">Play</button>
+  <p class="credit">Pictures and captions are from <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>.</p>
+</main>
+
+<main id="load" hidden>
+  <button class="top back">Back</button>
+  <figure id="card" hidden><a id="fileLink" target="_blank" rel="noopener"><img id="pic" alt=""></a><figcaption id="cap"></figcaption></figure>
+  <p class="status"><span id="msg">Please wait, loading</span><span id="dots"></span></p>
+  <p class="credit" id="credit"></p>
+</main>
+
+<main id="done" hidden>
+  <h1>Loading complete</h1>
+  <button id="press">Press “Y” to begin Earth™</button>
+</main>
+
+<main id="earth" hidden>
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=1600" alt="Earth seen from Apollo 17">
+  <p id="enjoy">Enjoy your game.</p>
+  <button class="back">Back to start</button>
+  <p class="credit"><a href="https://en.wikipedia.org/wiki/The_Blue_Marble" target="_blank" rel="noopener">The Blue Marble</a>, NASA / Apollo 17 crew, public domain</p>
+</main>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <label>Audio <input type="checkbox" id="audioOn" checked></label>
+  <label>Song <select id="pick"><option value="">Random</option></select></label>
+  <label>Loading time (seconds) <input type="number" id="secs" min="1" placeholder="endless" value="180"></label>
+  <details><summary>Credits</summary>
+  <p>Pictures and captions come from <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>. Caption text is under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Each picture links to its author and licence.</p>
+  <p id="songCredit"></p>
+  <p>Inspired by the video <a href="https://www.youtube.com/watch?v=AD95ss_EH0w" target="_blank" rel="noopener">“earth’s loading screen”</a>.</p>
+  </details>
+  <button id="closeSet">Done</button>
+</dialog>
+
+<script>
+// Put these files next to index.html
+const SONGS = ["A cup of tea","Cue","Bartender","Cat caffe","Rainy Forest","Countryside","Oceanside","Florist","Morning rain"];
+const SONG_CREDIT = "Music: lofi Compilation by TAD (CC0), OpenGameArt";
+
+const PAGES = ["Ocean","Color of water","Cloud","Sky","Mountain","Forest","Lake","River","Waterfall","Rainbow","Aurora","Desert","Glacier","Coral reef","Beach","Sunset","Meadow","Island"];
+const BLOCK = /\b(war|battle|army|militar\w*|weapon|bomb|attack|dead|death|die[ds]?|dying|kill\w*|blood\w*|corpse|carcass|skull|prey\w*|predat\w*|hunt\w*|injur\w*|victim|disaster|tsunami|flood\w*|wildfire|pollut\w*|nude|naked|nudis\w*|topless|bikini|sex\w*|bath\w*|swimsuit|sunbath\w*)\b/i;
+const SHOW_MS = 7000;
+const $ = id => document.getElementById(id);
+const song = new Audio();
+song.loop = true;
+const missing = new Set();
+let current = "";
+let run = 0, slideT, endT, queue = [], pool = [];
+
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const screen = id => document.querySelectorAll("main").forEach(m => m.hidden = m.id !== id);
+
+// One song per visit to the loading screen, looped until you go back
+function choose(){
+  const left = SONGS.filter(n => !missing.has(n));
+  current = $("pick").value || shuffle(left)[0] || "";
+  if (current) song.src = encodeURIComponent(current + ".mp3");
+}
+// A file that isn't there: in Random mode, try another
+song.onerror = () => {
+  missing.add(current);
+  if (!$("pick").value && missing.size < SONGS.length){ choose(); sound(); }
+};
+
+function sound(){
+  if ($("audioOn").checked && $("home").hidden) song.play().catch(() => {});
+  else song.pause();
+}
+
+async function fetchPage(title){
+  const r = await fetch("https://en.wikipedia.org/w/api.php?action=parse&format=json&formatversion=2&prop=text&redirects=1&origin=*&page=" + encodeURIComponent(title));
+  const doc = new DOMParser().parseFromString((await r.json()).parse.text, "text/html");
+  return [...doc.querySelectorAll("figure")].flatMap(f => {
+    const img = f.querySelector("img"), cap = f.querySelector("figcaption");
+    const file = img?.closest("a")?.getAttribute("href");
+    if (!img || !cap || !file) return [];
+    cap.querySelectorAll("sup,style,.mw-ref").forEach(e => e.remove());
+    const src = img.getAttribute("src");
+    const name = decodeURIComponent(file).replace(/_/g, " ");
+    if (!cap.textContent.trim() || !/\.jpe?g/i.test(src) || +img.getAttribute("width") < 150 || BLOCK.test(cap.textContent + " " + name)) return [];
+    return [{title, file: name.split("File:")[1], cap}];
+  });
+}
+
+function link(text, href){
+  const a = document.createElement("a");
+  a.textContent = text; a.href = href; a.target = "_blank"; a.rel = "noopener";
+  return a;
+}
+
+// Copy only text and links out of the Wikipedia caption
+function captionNodes(node){
+  return [...node.childNodes].flatMap(n => {
+    if (n.nodeType === 3) return [n.textContent];
+    const href = n.getAttribute?.("href");
+    if (n.tagName === "A" && href?.startsWith("/wiki/")) return [link(n.textContent, "https://en.wikipedia.org" + href)];
+    return n.childNodes ? captionNodes(n) : [];
+  });
+}
+
+async function next(id){
+  try {
+    while (!pool.length){
+      if (!queue.length) queue = shuffle([...PAGES]);
+      pool = shuffle(await fetchPage(queue.pop()));
+      if (id !== run) return;
+    }
+    const s = pool.pop();
+    const url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(s.file) + "?width=960";
+    const probe = new Image();
+    probe.src = url;
+    await probe.decode();
+    if (id !== run) return;
+    $("card").style.opacity = 0;
+    await new Promise(r => setTimeout(r, 500));
+    if (id !== run) return;
+    const page = "https://en.wikipedia.org/wiki/" + encodeURIComponent(s.title.replace(/ /g, "_"));
+    const file = "https://en.wikipedia.org/wiki/File:" + encodeURIComponent(s.file.replace(/ /g, "_"));
+    $("pic").src = url;
+    $("pic").alt = s.cap.textContent.trim();
+    $("fileLink").href = file;
+    $("cap").replaceChildren(...captionNodes(s.cap));
+    $("credit").replaceChildren("Image from Wikipedia: ", link(s.title, page), " (", link("author and licence", file), ")");
+    $("card").hidden = false;
+    $("card").style.opacity = 1;
+    $("msg").textContent = "Please wait, loading";
+    slideT = setTimeout(next, SHOW_MS, id);
+  } catch (e) {
+    if (id !== run) return;
+    $("msg").textContent = "Waiting for Wikipedia";
+    slideT = setTimeout(next, 3000, id);
+  }
+}
+
+function stop(){ run++; clearTimeout(slideT); clearTimeout(endT); }
+
+$("playBtn").onclick = () => {
+  stop(); screen("load"); choose(); sound();
+  next(run);
+  const t = parseFloat($("secs").value);
+  if (t > 0) endT = setTimeout(() => { stop(); screen("done"); }, Math.min(t, 86400) * 1000);
+};
+const begin = () => screen("earth");
+$("press").onclick = begin;
+addEventListener("keydown", e => { if (e.key.toLowerCase() === "y" && !$("done").hidden && !$("settings").open) begin(); });
+document.querySelectorAll(".back").forEach(b => b.onclick = () => { stop(); screen("home"); sound(); });
+
+$("openSet").onclick = () => $("settings").showModal();
+$("closeSet").onclick = () => $("settings").close();
+$("songCredit").textContent = SONG_CREDIT;
+SONGS.forEach(n => $("pick").add(new Option(n, n)));
+try {
+  $("audioOn").checked = localStorage.getItem("audio") !== "off";
+  $("secs").value = localStorage.getItem("loadSecs") ?? "180";
+  $("pick").value = localStorage.getItem("song") || "";
+} catch (e) {}
+$("settings").onchange = () => {
+  try {
+    localStorage.setItem("audio", $("audioOn").checked ? "on" : "off");
+    localStorage.setItem("loadSecs", $("secs").value);
+    localStorage.setItem("song", $("pick").value);
+  } catch (e) {}
+};
+</script>
+</body>
+</html>
